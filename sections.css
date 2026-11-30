@@ -37,7 +37,17 @@
 
 /* duck */
 .duck-toggle{position:relative;z-index:1;margin-bottom:28px;font-size:14px}
-.duck{position:absolute;left:0;top:0;width:80px;height:70px;z-index:20;pointer-events:none}
+.duck{position:absolute;left:0;top:0;width:80px;height:75px;z-index:20;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.duck[hidden],.egg[hidden]{display:none}
+.duck.goose{width:90px;height:101px}
+.duck.born svg{animation:born .6s steps(5)}
+@keyframes born{from{scale:.2;translate:0 40%}}
+.egg{position:absolute;z-index:19;width:40px;height:40px;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 0 #0005)}
+.egg svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.egg .crack{display:none}
+.egg.cracking .crack{display:inline}
+.egg.cracking{animation:wobble .25s linear infinite}
+@keyframes wobble{25%{rotate:-14deg}75%{rotate:14deg}}
 .duck-art{width:100%;height:100%;filter:drop-shadow(0 4px 0 #0005)}
 .duck svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
 .duck .step-b,.duck.walking.alt .step-a{display:none}
@@ -45,4 +55,6 @@
 .bubble{position:absolute;left:0;top:0;z-index:21;pointer-events:none;background:#fff;color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 #0006;font:700 20px Typer,monospace;padding:4px 14px;white-space:nowrap;visibility:hidden}
 .bubble::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-16px;width:12px;height:12px;background:var(--ink)}
 .bubble.show{visibility:visible}
-@media (prefers-reduced-motion:reduce){.pile .card.nope{animation:none}}
+@media (prefers-reduced-motion:reduce){.pile .card.nope,.egg.cracking,.duck.born svg{animation:none}}
+/* keep the controls clickable when a bird walks over them */
+.work .filters,.work .duck-toggle,.board .tidy{position:relative;z-index:22}
