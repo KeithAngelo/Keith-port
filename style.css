@@ -63,6 +63,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--acid)}
 .poster h2{font-size:clamp(70px,11vw,170px);text-transform:uppercase;transform:scaleY(1.2);transform-origin:top;margin-bottom:.35em;border-bottom:6px double}
 .poster p{max-width:58ch;margin-top:18px}
 .poster .lead{font-weight:700;font-size:24px;line-height:1.4}
+.resume{margin-top:28px;background:var(--blood)}
+.resume[hidden]{display:none}
 .side h3{font-size:30px;margin:12px 0 14px}
 ul{list-style:none}
 .brands{background:var(--blood);color:var(--paper);padding:18px 22px;rotate:1.5deg;font:30px/1.55 Anton,sans-serif;margin-bottom:40px}

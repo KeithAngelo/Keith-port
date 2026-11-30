@@ -1,0 +1,48 @@
+/* Give each work section its own look here.
+   The name comes from "type" in projects.js: "Social media" -> social-media */
+.hint{font-size:15px;max-width:60ch;margin:-20px 0 16px}
+.boards{display:grid;gap:48px}
+.board{padding:28px clamp(14px,3vw,40px) 40px;position:relative}
+.board[hidden]{display:none}
+.board-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.board-head h3{font-size:clamp(38px,6vw,76px)}
+.board .tidy{background:#fff;color:var(--ink);border-color:var(--ink)}
+.pile{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:40px 28px;min-height:520px}
+.pile .card{width:min(300px,100%);height:max-content;color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;transition:rotate .2s,scale .2s,box-shadow .2s}
+.pile .card.dragging{cursor:grabbing;rotate:3deg;scale:1.06;box-shadow:18px 26px 18px #0007}
+.pile .card.nope{animation:nope .4s}
+@keyframes nope{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.pile .card h3{font-size:25px}
+.grip{position:absolute;z-index:1;top:-24px;left:calc(50% - 60px);width:120px;height:46px;touch-action:none}
+
+/* fallback for any new category */
+.board{background:#ffffff59;border:3px dashed var(--ink)}
+
+/* Graphics: acid halftone with a hard black frame */
+.board[data-section="graphics"]{background:radial-gradient(#0003 2px,transparent 2.5px) 0 0/14px 14px,#d4ff4a;border:5px solid var(--ink)}
+
+/* Video: film strip */
+.board[data-section="video"]{background:#0c0c10;border:0;color:#fff;padding-block:62px}
+.board[data-section="video"]::before,.board[data-section="video"]::after{content:"";position:absolute;left:0;right:0;height:20px;background:repeating-linear-gradient(90deg,transparent 0 14px,var(--paper) 14px 34px,transparent 34px 46px)}
+.board[data-section="video"]::before{top:14px}
+.board[data-section="video"]::after{bottom:14px}
+.board[data-section="video"] .card{background:#222229;color:#fff;box-shadow:7px 9px 0 #000}
+
+/* Social media: the blue wall from the home page */
+.board[data-section="social-media"]{background:url(assets/wall.jpg) center/cover;border:0;color:var(--yellow)}
+
+/* Brand identity: cream zine */
+.board[data-section="brand-identity"]{background:var(--paper);color:var(--blood);border:0;outline:3px solid var(--blood);outline-offset:-12px}
+.board[data-section="brand-identity"] .card{background:#fffaf0;color:var(--blood);box-shadow:8px 10px 0 var(--blood)}
+
+/* duck */
+.duck-toggle{position:relative;z-index:1;margin-bottom:28px;font-size:14px}
+.duck{position:absolute;left:0;top:0;width:80px;height:70px;z-index:20;pointer-events:none}
+.duck-art{width:100%;height:100%;filter:drop-shadow(0 4px 0 #0005)}
+.duck svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.duck .step-b,.duck.walking.alt .step-a{display:none}
+.duck.walking.alt .step-b{display:inline}
+.bubble{position:absolute;left:0;top:0;z-index:21;pointer-events:none;background:#fff;color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 #0006;font:700 20px Typer,monospace;padding:4px 14px;white-space:nowrap;visibility:hidden}
+.bubble::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-16px;width:12px;height:12px;background:var(--ink)}
+.bubble.show{visibility:visible}
+@media (prefers-reduced-motion:reduce){.pile .card.nope{animation:none}}
