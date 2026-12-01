@@ -7,7 +7,7 @@
 4. Wait a few minutes. Your site is at `https://YOURUSERNAME.github.io/` (or `.../REPO-NAME/`).
 
 ## Add your work and email
-Edit `projects.js`. Upload images to `assets/work/` and write their paths in the list.
+Edit `projects.js` to add work. For video cards, set `image` to a thumbnail and `link` to its YouTube/Drive page, or set `video` to a direct MP4/WebM URL to play it in the card. The short-form catalogue is a looping vertical feed with 9:16 cards; long-form videos keep the regular project layout.
 File names are case-sensitive. `.nojekyll` is a hidden file; the site works without it.
 
 ## Preview on your computer

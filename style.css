@@ -39,7 +39,7 @@ nav div a:hover{color:var(--yellow);text-decoration:line-through wavy}
 .ransom span:nth-child(1){font-family:Anton;transform:rotate(-5deg);font-size:1.3em}
 .ransom span:nth-child(2){font-weight:700;background:var(--paper);color:var(--ink);transform:rotate(4deg)}
 .ransom span:nth-child(3){font-family:Anton;transform:rotate(-2deg)}
-.tagline{position:absolute;z-index:4;left:4vw;bottom:28px;font-size:clamp(14px,1.3vw,19px);text-shadow:0 2px 6px #000}
+.tagline{position:absolute;z-index:4;left:4vw;bottom:52px;font-size:clamp(14px,1.3vw,19px);text-shadow:0 2px 6px #000}
 .down{position:absolute;z-index:4;right:4vw;bottom:30px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 20px;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--ink)}
 .down:hover{transform:rotate(1deg)}
 
@@ -86,7 +86,7 @@ footer{padding:22px;text-align:center;font-size:14px}
   .ransom{top:84px}
   .cat{height:min(37svh,120cqw);bottom:17%}
   .down{right:auto;left:4vw;bottom:20px}
-  .tagline{bottom:78px}
+  .tagline{bottom:102px}
 }
 @media (max-width:800px){.about{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.float,.floor{animation:none}html{scroll-behavior:auto}}
