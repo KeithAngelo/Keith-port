@@ -7,7 +7,7 @@
 4. Wait a few minutes. Your site is at `https://YOURUSERNAME.github.io/` (or `.../REPO-NAME/`).
 
 ## Add your work and email
-Edit `projects.js` to add work. For video cards, set `image` to a thumbnail and `link` to its YouTube/Drive page, or set `video` to a direct MP4/WebM URL to play it in the card. The short-form catalogue is a looping vertical feed with 9:16 cards; long-form videos keep the regular project layout.
+Edit `projects.js` to add work. Each image project shows a thumbnail and a gallery. Its `driveLinks` array in `projects.js` holds one Google Drive share link per image, in the same order as the gallery. For video cards, set `image` to a thumbnail and `link` to its YouTube page, or set `video` to a direct MP4/WebM URL to play it in the card. Short-form videos use a looping vertical feed with 9:16 cards; long-form videos keep the regular project layout.
 File names are case-sensitive. `.nojekyll` is a hidden file; the site works without it.
 
 ## Preview on your computer

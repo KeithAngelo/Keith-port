@@ -7,6 +7,7 @@ function el(tag, props = {}, ...kids) {
   return n;
 }
 function makeCard(p, shortForm = false) {
+  const hasGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
   let art;
   if (p.video) {
     art = el("video", {
@@ -18,15 +19,61 @@ function makeCard(p, shortForm = false) {
   } else {
     art = el("div", { className: "empty", textContent: shortForm ? "Add a video thumbnail" : "your image here" });
   }
-  const card = el(p.link && !p.video ? "a" : "article", {
-    className: `card${shortForm ? " short-card" : ""}${p.video ? " video-card" : ""}`,
+  const card = el(p.link && !p.video && !hasGallery ? "a" : "article", {
+    className: `card${shortForm ? " short-card" : ""}${p.video ? " video-card" : ""}${hasGallery ? " project-card" : ""}`,
     draggable: false
   },
     el("span", { className: "grip", title: "Drag me" }), art,
     el("h3", { textContent: p.title }), ...(shortForm ? [] : [el("p", { textContent: p.type })]));
-  if (p.link && !p.video) Object.assign(card, { href: p.link, target: "_blank", rel: "noopener" });
+  if (p.link && !p.video && !hasGallery) Object.assign(card, { href: p.link, target: "_blank", rel: "noopener" });
   else card.tabIndex = 0;
+  if (hasGallery) {
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", `Open ${p.title} project gallery`);
+    card.addEventListener("click", () => openProject(p));
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProject(p);
+      }
+    });
+  }
   return card;
+}
+
+const projectDialog = el("dialog", { className: "project-dialog" });
+const dialogPanel = el("div", { className: "project-dialog-panel" });
+const dialogHeading = el("div", { className: "project-dialog-heading" });
+const dialogTitle = el("h2");
+const dialogClose = el("button", { type: "button", className: "project-dialog-close", textContent: "Close" });
+dialogClose.setAttribute("aria-label", "Close project gallery");
+const dialogGallery = el("div", { className: "project-gallery" });
+dialogHeading.append(dialogTitle, dialogClose);
+dialogPanel.append(dialogHeading, dialogGallery);
+projectDialog.append(dialogPanel);
+document.body.append(projectDialog);
+dialogClose.addEventListener("click", () => projectDialog.close());
+projectDialog.addEventListener("click", event => {
+  if (event.target === projectDialog) projectDialog.close();
+});
+
+function openProject(project) {
+  dialogTitle.textContent = project.title;
+  dialogGallery.replaceChildren(...project.gallery.map((source, index) => {
+    const item = typeof source === "string" ? { image: source } : source;
+    const image = el("img", {
+      src: item.image,
+      alt: `${project.title}, image ${index + 1}`,
+      loading: "lazy"
+    });
+    const driveLink = item.driveLink || project.driveLinks?.[index] || "";
+    const picture = driveLink
+      ? el("a", { className: "project-gallery-link", href: driveLink, target: "_blank", rel: "noopener" }, image)
+      : image;
+    return el("figure", { className: "project-gallery-item" }, picture);
+  }));
+  projectDialog.showModal();
 }
 
 function makeShortGallery(items) {
@@ -77,7 +124,7 @@ function makeShortGallery(items) {
   }, { passive: false });
 }
 
-// One section per category; short-form videos use a seamless, looping rail.
+// One section per category; project galleries open in a dialog and short-form videos loop vertically.
 const types = [...new Set(PROJECTS.map(p => p.type))];
 for (const t of types) {
   const items = PROJECTS.filter(p => p.type === t);

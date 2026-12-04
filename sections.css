@@ -7,6 +7,7 @@
 .board-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:38px}
 .board-head h3{font-size:clamp(38px,6vw,76px)}
 .board .tidy{background:#fff;color:var(--ink);border-color:var(--ink)}
+.project-card{cursor:pointer}
 .pile{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:40px 28px;min-height:520px}
 .pile .card{width:min(300px,100%);height:max-content;color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;transition:rotate .2s,scale .2s,box-shadow .2s}
 .pile .card.dragging{cursor:grabbing;rotate:3deg;scale:1.06;box-shadow:18px 26px 18px #0007}
@@ -27,6 +28,17 @@
 .board[data-section="short-form-videos"]::before,.board[data-section="long-form-videos"]::before{top:14px}
 .board[data-section="short-form-videos"]::after,.board[data-section="long-form-videos"]::after{bottom:14px}
 .board[data-section="short-form-videos"] .card,.board[data-section="long-form-videos"] .card{background:#222229;color:#fff;box-shadow:7px 9px 0 #000}
+.project-dialog{position:fixed;inset:0;margin:auto;width:min(1100px,94vw);max-width:none;max-height:90svh;border:0;padding:0;background:transparent;color:var(--ink)}
+.project-dialog::backdrop{background:rgba(5,5,28,.84);backdrop-filter:blur(4px)}
+.project-dialog-panel{max-height:90svh;overflow:auto;background:var(--paper);padding:clamp(20px,4vw,44px);border:5px solid var(--ink);box-shadow:14px 16px 0 #0008}
+.project-dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}
+.project-dialog-heading h2{font-size:clamp(36px,6vw,74px);overflow-wrap:anywhere}
+.project-dialog-close{flex:0 0 auto;background:var(--yellow);color:var(--ink)}
+.project-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px}
+.project-gallery-item{min-width:0}
+.project-gallery-link{display:block;padding:8px;background:#fff;border:2px solid var(--ink);box-shadow:6px 7px 0 var(--ink);transition:scale .2s,rotate .2s}
+.project-gallery-link:hover,.project-gallery-link:focus-visible{scale:1.02;rotate:0deg}
+.project-gallery img{display:block;width:100%;height:auto;max-height:68svh;object-fit:contain;background:#fff}
 .short-feed-note{font-size:15px}
 .short-feed{height:min(78svh,850px);min-height:440px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--paper) #222;scroll-snap-type:y mandatory;scroll-behavior:auto;touch-action:pan-y}
 .short-track{display:flex;flex-direction:column;width:100%}
@@ -40,7 +52,7 @@
 .short-card h3{position:absolute;z-index:1;left:18px;right:18px;bottom:66px;margin:0;color:#fff;text-shadow:0 2px 8px #000}
 
 /* Social media: the blue wall from the home page */
-.board[data-section="social-media"]{background:url(assets/wall.jpg) center/cover;border:0;color:var(--yellow)}
+.board[data-section="social-media-and-e-commerce"]{background:url(assets/wall.jpg) center/cover;border:0;color:var(--yellow)}
 
 /* Brand identity: cream zine */
 .board[data-section="brand-identity"]{background:var(--paper);color:var(--blood);border:0;outline:3px solid var(--blood);outline-offset:-12px}
