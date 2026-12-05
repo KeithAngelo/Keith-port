@@ -6,10 +6,44 @@ function el(tag, props = {}, ...kids) {
   n.append(...kids);
   return n;
 }
+function youtubeVideoId(value) {
+  if (!value) return "";
+  const raw = value.trim();
+  if (/^[\w-]{11}$/.test(raw)) return raw;
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    let id = "";
+    if (host === "youtu.be") id = url.pathname.split("/").filter(Boolean)[0] || "";
+    else if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtube-nocookie.com") {
+      id = url.searchParams.get("v") || url.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/)?.[1] || "";
+    }
+    return /^[\w-]{11}$/.test(id) ? id : "";
+  } catch {
+    return "";
+  }
+}
+function youtubeEmbed(p) {
+  const videoProject = p.type === "Short form videos" || p.type === "Long form videos";
+  const id = youtubeVideoId(p.youtube || (videoProject ? p.link : ""));
+  if (!id) return null;
+  return el("iframe", {
+    src: `https://www.youtube-nocookie.com/embed/${id}`,
+    title: `${p.title} on YouTube`,
+    loading: "lazy",
+    allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+    referrerPolicy: "strict-origin-when-cross-origin",
+    allowFullscreen: true
+  });
+}
 function makeCard(p, shortForm = false) {
   const hasGallery = Array.isArray(p.gallery) && p.gallery.length > 0;
+  const videoProject = p.type === "Short form videos" || p.type === "Long form videos";
+  const youtube = youtubeEmbed(p);
   let art;
-  if (p.video) {
+  if (youtube) {
+    art = youtube;
+  } else if (p.video) {
     art = el("video", {
       src: p.video, poster: p.image || "", controls: true,
       preload: "none", playsInline: true, ariaLabel: p.title
@@ -17,15 +51,16 @@ function makeCard(p, shortForm = false) {
   } else if (p.image) {
     art = el("img", { src: p.image, alt: p.title, loading: "lazy", draggable: false });
   } else {
-    art = el("div", { className: "empty", textContent: shortForm ? "Add a video thumbnail" : "your image here" });
+    art = el("div", { className: "empty", textContent: videoProject ? "Add a YouTube link" : shortForm ? "Add a video thumbnail" : "your image here" });
   }
-  const card = el(p.link && !p.video && !hasGallery ? "a" : "article", {
-    className: `card${shortForm ? " short-card" : ""}${p.video ? " video-card" : ""}${hasGallery ? " project-card" : ""}`,
+  const externalLink = p.link && !p.video && !youtube && !videoProject && !hasGallery;
+  const card = el(externalLink ? "a" : "article", {
+    className: `card${shortForm ? " short-card" : ""}${p.video || videoProject ? " video-card" : ""}${hasGallery ? " project-card" : ""}`,
     draggable: false
   },
     el("span", { className: "grip", title: "Drag me" }), art,
     el("h3", { textContent: p.title }), ...(shortForm ? [] : [el("p", { textContent: p.type })]));
-  if (p.link && !p.video && !hasGallery) Object.assign(card, { href: p.link, target: "_blank", rel: "noopener" });
+  if (externalLink) Object.assign(card, { href: p.link, target: "_blank", rel: "noopener" });
   else card.tabIndex = 0;
   if (hasGallery) {
     card.setAttribute("role", "button");
@@ -81,9 +116,16 @@ function makeShortGallery(items) {
   board.dataset.section = "short-form-videos";
   const head = el("div", { className: "board-head" },
     el("h3", { textContent: "Short form videos" }),
-    el("p", { className: "short-feed-note", textContent: "Swipe up or scroll for the next video" }));
+    el("p", { className: "short-feed-note", textContent: "Swipe or use the buttons to browse" }));
   const feed = el("div", { className: "short-feed", tabIndex: 0, role: "region" });
-  feed.setAttribute("aria-label", "Vertical short-form video feed. Scroll or swipe to browse.");
+  feed.setAttribute("aria-label", "Phone-shaped short-form video feed. Scroll or swipe to browse.");
+  const screen = el("div", { className: "phone-screen" }, feed);
+  const phone = el("div", { className: "phone-shell" }, screen);
+  const previous = el("button", { type: "button", className: "short-previous", textContent: "Previous" });
+  previous.setAttribute("aria-label", "Show previous short-form video");
+  const next = el("button", { type: "button", className: "short-next", textContent: "Next" });
+  next.setAttribute("aria-label", "Show next short-form video");
+  const controls = el("div", { className: "short-feed-controls" }, previous, next);
   const track = el("div", { className: "short-track" });
   const sets = [];
   for (let i = 0; i < 3; i++) {
@@ -96,7 +138,7 @@ function makeShortGallery(items) {
     track.append(set);
   }
   feed.append(track);
-  board.append(head, feed);
+  board.append(head, phone, controls);
   boards.append(board);
 
   const stride = () => sets[0].getBoundingClientRect().height;
@@ -106,25 +148,32 @@ function makeShortGallery(items) {
   let recentering = false;
   feed.addEventListener("scroll", () => {
     if (recentering) return;
-    const width = stride();
-    if (!width) return;
-    if (feed.scrollTop < width * .5 || feed.scrollTop > width * 1.5) {
+    const height = stride();
+    if (!height) return;
+    if (feed.scrollTop < height || feed.scrollTop >= height * 2) {
       recentering = true;
-      feed.scrollTop += feed.scrollTop < width * .5 ? width : -width;
+      const offset = ((feed.scrollTop - height) % height + height) % height;
+      feed.scrollTop = height + offset;
       recentering = false;
     }
   }, { passive: true });
+  const scrollByVideo = direction => feed.scrollBy({
+    top: direction * feed.clientHeight,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  });
+  previous.addEventListener("click", () => scrollByVideo(-1));
+  next.addEventListener("click", () => scrollByVideo(1));
   feed.addEventListener("keydown", event => {
     if (event.target !== feed) return;
     const direction = event.key === "ArrowDown" || event.key === "PageDown" ? 1
       : event.key === "ArrowUp" || event.key === "PageUp" ? -1 : 0;
     if (!direction) return;
     event.preventDefault();
-    feed.scrollBy({ top: direction * feed.clientHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, { passive: false });
+    scrollByVideo(direction);
+  });
 }
 
-// One section per category; project galleries open in a dialog and short-form videos loop vertically.
+// One section per category; project galleries open in a dialog and short-form videos loop vertically inside a phone frame.
 const types = [...new Set(PROJECTS.map(p => p.type))];
 for (const t of types) {
   const items = PROJECTS.filter(p => p.type === t);

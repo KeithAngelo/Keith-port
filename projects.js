@@ -23,20 +23,18 @@ const PROJECTS = [
   { title: "Centellian24 Offline Channel Design", type: "Graphics", driveLinks: ["", "", "", "", "", "", "", ""], ...projectImages("Graphics/Centelian24 Offline Channel Design", "Centelian24 Offline Channel Design", ["png", "png", "png", "png", "png", "png", "png", "png"]) },
   { title: "House of Hur Offline Channel Design", type: "Graphics", driveLinks: ["https://drive.google.com/file/d/16VQVqn5zEEFOtB4fX0dEmPiVpDNOhAxj/view?usp=sharing", "", "", "", "", "", "", ""], ...projectImages("Graphics/House of Hur Offline Channel Design", "House of Hur Offline Channel Design", ["png", "png", "png", "png", "png", "png", "jpeg", "jpeg"]) },
   { title: "Hydrava Graphic Design", type: "Social media and E commerce", driveLinks: ["", "", "", "", "", "", "", "", "", ""], ...projectImages("Graphics/Hydrava Graphic Design", "Hydrava Graphic Design", ["png", "png", "png", "png", "png", "png", "png", "png", "png", "png"]) },
-  // Short-form videos: add a thumbnail and link, or a direct MP4/WebM URL in video
-  { title: "Add your project", type: "Short form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Short form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Short form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Short form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Short form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Short form videos", image: "", link: "", video: "" },
+  // Short-form videos: paste a YouTube URL in youtube, or a direct MP4/WebM URL in video
+  { title: "Ovrload Ad", type: "Short form videos", image: "", youtube: "https://www.youtube.com/shorts/LCn9slxwmTs", link: "", video: "" },
+  { title: "Add your project", type: "Short form videos", image: "", youtube: "", link: "", video: "" },
+  { title: "Add your project", type: "Short form videos", image: "", youtube: "", link: "", video: "" },
+  { title: "Add your project", type: "Short form videos", image: "", youtube: "", link: "", video: "" },
+  { title: "Add your project", type: "Short form videos", image: "", youtube: "", link: "", video: "" },
+  { title: "Add your project", type: "Short form videos", image: "", youtube: "", link: "", video: "" },
   // Long-form videos
-  { title: "Add your project", type: "Long form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Long form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Long form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Long form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Long form videos", image: "", link: "", video: "" },
-  { title: "Add your project", type: "Long form videos", image: "", link: "", video: "" },
+  { title: "ASEP CELLs Research Highlights", type: "Long form videos", image: "", youtube: "https://www.youtube.com/watch?v=17rjc3VIiws&t=2s", link: "", video: "" },
+  { title: "Add your project", type: "Long form videos", image: "", youtube: "", link: "", video: "" },
+  { title: "Add your project", type: "Long form videos", image: "", youtube: "", link: "", video: "" },
+
   // Social media
   { title: "Beauty of Joseon Social Media, Meta and E-commerce", type: "Social media and E commerce", driveLinks: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ...projectImages("Social Media/Beauty of Joseon Social Media, Meta and E-commerce", "Beauty of Joseon Social Media, Meta and E-commerce", ["png", "png", "png", "png", "png", "png", "jpg", "jpg", "jpg", "jpg", "jpg", "jpg", "jpg", "png", "png", "png", "png", "png", "png", "png"]) },
   { title: "House of Hur Social Media and Email Marketing", type: "Social media and E commerce", driveLinks: ["", "", "", "", "", ""], ...projectImages("Social Media/House of Hur Social Media and Email Marketing", "House of Hur Social Media and Email Marketing", ["jpg", "png", "png", "png", "png", "png"]) },

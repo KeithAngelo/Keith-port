@@ -59,15 +59,15 @@ button[aria-pressed=true]{background:var(--ink);color:var(--acid)}
 .card h3{font-size:25px;margin-top:12px}
 .card p{font-size:15px}
 
-.about{background:var(--paper);color:var(--blood);display:grid;grid-template-columns:1.25fr 1fr;gap:6vw}
-.poster h2{font-size:clamp(70px,11vw,170px);text-transform:uppercase;transform:scaleY(1.2);transform-origin:top;margin-bottom:.35em;border-bottom:6px double}
+.about{background:var(--paper);color:var(--blood);display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.25fr) minmax(260px,1fr);gap:clamp(24px,4vw,64px);align-items:stretch;padding-bottom:0}
+.about-photo{display:block;align-self:stretch;width:100%;height:100%;min-height:520px;object-fit:cover;object-position:center top;border:0;box-shadow:none;rotate:0}.about-copy{min-width:0}.poster h2{font-size:clamp(56px,8vw,118px);text-transform:uppercase;transform:scaleY(1.2);transform-origin:top;margin-bottom:.35em;border-bottom:6px double}
 .poster p{max-width:58ch;margin-top:18px}
 .poster .lead{font-weight:700;font-size:24px;line-height:1.4}
 .resume{margin-top:28px;background:var(--blood)}
 .resume[hidden]{display:none}
 .side h3{font-size:30px;margin:12px 0 14px}
 ul{list-style:none}
-.brands{background:var(--blood);color:var(--paper);padding:18px 22px;rotate:1.5deg;font:30px/1.55 Anton,sans-serif;margin-bottom:40px}
+.brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;background:var(--blood);color:var(--paper);padding:18px 22px;rotate:1.5deg;font:clamp(20px,2vw,27px)/1.35 Anton,sans-serif;margin-bottom:40px}.brands li{min-width:0}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tools li{border:2px solid;padding:5px 12px;font-weight:700}
 
@@ -88,5 +88,5 @@ footer{padding:22px;text-align:center;font-size:14px}
   .down{right:auto;left:4vw;bottom:20px}
   .tagline{bottom:102px}
 }
-@media (max-width:800px){.about{grid-template-columns:1fr}}
+@media (max-width:800px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding-bottom:0}.about-photo{grid-column:1;grid-row:1 / span 2;min-height:520px}.poster{grid-column:2}.side{grid-column:2}}@media (max-width:520px){.about{grid-template-columns:1fr;gap:28px}.about-photo{grid-column:1;grid-row:1;width:min(100%,320px);height:360px;min-height:0;justify-self:center;object-position:center 18%}.poster,.side{grid-column:1}}
 @media (prefers-reduced-motion:reduce){.float,.floor{animation:none}html{scroll-behavior:auto}}
